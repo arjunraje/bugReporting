@@ -1,0 +1,34 @@
+{% extends 'bugs/base.html' %}
+{% load static %}
+
+{% block cssblock %}
+<link rel="stylesheet" href="{% static 'css/bug_status_update.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="status-update-card">
+    <h2>Update Bug Status</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="bug-meta">
+            <p><strong>Bug ID:</strong> {{ object.bug_id }}</p>
+            <p><strong>Info:</strong> {{ object.info }}</p>
+            <p><strong>Contact:</strong> {{ object.contact_number }}</p>
+            <p><strong>Created by:</strong> {{ object.created_by }}</p>
+            <p><strong>Created at:</strong> {{ object.created_at }}</p>
+        </div>
+
+        <div class="form-group">
+            <label for="id_status">Change Status:</label>
+            {{ form.status }}
+        </div>
+
+        <div class="actions">
+            <button type="submit" class="btn btn-primary">Update Status</button>
+            <a href="{% url 'bug_list' %}" class="btn btn-secondary">Back to List</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

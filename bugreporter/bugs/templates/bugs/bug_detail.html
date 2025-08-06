@@ -1,0 +1,41 @@
+{% extends 'bugs/base.html' %}
+{% load static %}
+
+{% block cssblock %}
+<link rel="stylesheet" href="{% static 'css/bug_detail.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="bug-detail-card">
+    <h2>Bug Details</h2>
+
+    <div class="detail-row"><strong>Info:</strong> {{ object.info }}</div>
+
+    <div class="detail-row">
+        <strong>Screenshot:</strong><br>
+        {% if object.screenshot %}
+            <img src="{{ object.screenshot.url }}" alt="Bug Screenshot" class="screenshot">
+        {% else %}
+            <span class="empty">No screenshot uploaded.</span>
+        {% endif %}
+    </div>
+
+    <div class="detail-row"><strong>Created by:</strong> {{ object.created_by }}</div>
+    <div class="detail-row"><strong>Contact:</strong> {{ object.contact_number }}</div>
+    <div class="detail-row"><strong>Status:</strong> 
+        <span class="status status-{{ object.status|slugify }}">{{ object.get_status_display }}</span>
+    </div>
+    <div class="detail-row"><strong>Fixed by:</strong> {{ object.fixed_by }}</div>
+    <div class="detail-row"><strong>Created at:</strong> {{ object.created_at }}</div>
+    <div class="detail-row"><strong>Updated at:</strong> {{ object.updated_at }}</div>
+
+    <div class="actions">
+        {% if perms.bugs.change_bug%}
+            <a href="{% url 'bug_update' object.pk %}" class="btn primary">Edit</a>
+            <a href="{% url 'bug_status_update' object.pk %}" class="btn primary">Change status</a>
+            
+        {% endif %}
+        <a href="{% url 'bug_list' %}" class="btn secondary">Back to List</a>
+    </div>
+</div>
+{% endblock %}

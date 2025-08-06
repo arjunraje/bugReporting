@@ -1,0 +1,89 @@
+.bug-detail-card {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(12px);
+    padding: 2.5rem;
+    border-radius: 12px;
+    max-width: 700px;
+    margin: 2rem auto;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+}
+
+h2 {
+    margin-bottom: 1.5rem;
+    text-align: center;
+    font-size: 2rem;
+}
+
+.detail-row {
+    margin-bottom: 1rem;
+    font-size: 1rem;
+}
+
+.screenshot {
+    max-width: 100%;
+    height: auto;
+    margin-top: 0.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.empty {
+    color: #888;
+    font-style: italic;
+}
+
+.status {
+    display: inline-block;
+    padding: 0.4em 0.8em;
+    border-radius: 6px;
+    color: white;
+    font-weight: 500;
+    font-size: 0.9em;
+}
+
+/* Status Colors */
+.status-open {
+    background-color: #e74c3c;
+}
+
+.status-in_progress{
+    background-color: #f39c12;
+}
+.status-fixed {
+    background-color: #3498db;
+}
+.status-closed {
+    background-color: #2ecc71;
+}
+
+/* Buttons */
+.actions {
+    margin-top: 2rem;
+    text-align: center;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.6rem 1.4rem;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 8px;
+    margin: 0 0.5rem;
+    transition: background 0.3s ease;
+}
+
+.primary {
+    background-color: #3498db;
+    color: white;
+}
+.primary:hover {
+    background-color: #2980b9;
+}
+
+.secondary {
+    background-color: #bdc3c7;
+    color: #2c3e50;
+}
+.secondary:hover {
+    background-color: #95a5a6;
+}

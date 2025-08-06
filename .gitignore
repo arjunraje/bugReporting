@@ -1,0 +1,71 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Virtual environment
+venv/
+env/
+ENV/
+.venv/
+.pipenv/
+Pipfile.lock
+
+# Django stuff:
+*.log
+*.pot
+*.pyc
+*.pyo
+*.pyd
+*.sqlite3
+db.sqlite3
+media/
+staticfiles/
+static_root/
+local_settings.py
+
+# If using PostgreSQL, MySQL, etc., ignore dumps
+*.sql
+*.dump
+
+# Migrations
+**/migrations/*.py
+!**/migrations/__init__.py
+
+# IDEs
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Coverage reports
+htmlcov/
+.coverage
+.tox/
+.nox/
+.cache/
+.pytest_cache/
+
+# Node stuff if using with React or Vue frontend
+node_modules/
+build/
+dist/
+
+# Jupyter Notebooks (if any)
+.ipynb_checkpoints/
+
+# Docker
+*.pid
+docker-compose.override.yml

@@ -1,0 +1,22 @@
+{% extends 'bugs/base.html' %}
+{% load static %}
+
+{% block cssblock %}
+    <link rel="stylesheet" href="{% static 'css/profile_update.css' %}">
+{% endblock %}
+
+{% block content %}
+
+    <form class='frm' method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="bottom">
+        <button class="btn" type="submit">Save</button>
+        <a href="{% url 'profile-detail' %}">Back</a>
+        </div>
+        <a href="{% url 'password-change' %}">Change password</a>
+        <a href="{% url 'password-reset' %}">Forgot password</a>
+    </form>
+
+    
+{% endblock %}

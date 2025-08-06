@@ -1,0 +1,108 @@
+/* Base Card Style */
+.bug-detail-card {
+    background-color: #f8f9fa;
+    padding: 20px;
+    margin-bottom: 30px;
+    border: 1px solid #dee2e6;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* Detail Rows */
+.detail-row {
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.detail-row strong {
+    width: 160px;
+    display: inline-block;
+    color: #333;
+}
+
+/* Action Buttons */
+.actions {
+    margin-top: 20px;
+}
+
+.actions .btn {
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    margin-right: 10px;
+    font-size: 14px;
+}
+
+.actions .btn.primary {
+    background-color: #007bff;
+    color: white;
+    border: none;
+}
+
+.actions .btn.secondary {
+    background-color: #6c757d;
+    color: white;
+    border: none;
+}
+
+/* Tables */
+.bug-table,
+.report-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    font-size: 15px;
+}
+
+.bug-table th,
+.bug-table td,
+.report-table th,
+.report-table td {
+    border: 1px solid #dee2e6;
+    padding: 10px;
+    text-align: left;
+}
+
+.bug-table th,
+.report-table th {
+    background-color: #343a40;
+    color: white;
+}
+
+.bug-table tr:nth-child(even),
+.report-table tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+/* Headers */
+h2, h3 {
+    color: #343a40;
+    margin-top: 25px;
+}
+
+/* Empty text */
+.empty {
+    color: #888;
+    font-style: italic;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .detail-row {
+        display: block;
+    }
+    
+    .detail-row strong {
+        display: block;
+        margin-bottom: 5px;
+    }
+
+    .bug-table, .report-table {
+        font-size: 14px;
+    }
+
+    .actions .btn {
+        display: block;
+        margin-bottom: 10px;
+    }
+}

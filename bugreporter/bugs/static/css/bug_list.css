@@ -1,0 +1,132 @@
+/* Container for bug list */
+.container-bug {
+    max-width: 900px;
+    margin: 3rem auto;
+    padding: 2rem;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.05);
+}
+
+/* Page heading */
+.container-bug h2 {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    color: #2c3e50;
+    text-align: center;
+}
+
+/* Top action button */
+.actions {
+    text-align: right;
+    margin-bottom: 1.5rem;
+}
+
+.actions .btn {
+    padding: 0.5rem 1rem;
+    background-color: #3498db;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 5px;
+    transition: background-color 0.2s ease;
+}
+
+
+
+.actions .btn:hover {
+    background-color: #1d6fa5;
+}
+
+/* Bug list */
+.bug-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.bug-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f7fafd;
+    border: 1px solid #e1eaf1;
+    border-radius: 6px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    transition: background-color 0.2s ease;
+}
+
+.bug-item:hover {
+    background-color: #eef5fa;
+}
+
+/* Bug link */
+.bug-link {
+    color: #2c3e50;
+    font-weight: 500;
+    text-decoration: none;
+    flex: 1;
+}
+.bug-id {
+    color: #2563EB;
+    font-weight: 500;
+    text-decoration: none;
+    flex: 1;
+}
+.bug-id:hover {
+  color: #1E40AF; /* darker blue on hover */
+  cursor: pointer; /* if it’s clickable */
+}
+
+.bug-link:hover {
+    color: #1d6fa5;
+}
+
+/* Status labels */
+.status {
+    padding: 0.3rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: capitalize;
+    white-space: nowrap;
+}
+
+/* Status color variants */
+.status-open {
+    background-color: #fdecea;   /* Soft red tint */
+    color: #d63031;              /* Strong red for urgency */
+}
+
+.status-in_progress {
+    background-color: #fff4e5;   /* Light orange/yellow */
+    color: #e67e22;              /* Orange - active, in motion */
+}
+
+.status-closed {
+    background-color: #ebf5fb;   /* Light blue tint */
+    color: #2980b9;              /* Calm blue - represents archived/closed */
+}
+
+.status-fixed {
+    background-color: #e8f5e9;   /* Soft green background */
+    color: #27ae60;              /* Positive green tone */
+}
+
+
+/* Responsive */
+@media (max-width: 600px) {
+    .bug-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .status {
+        margin-top: 0.5rem;
+    }
+
+    .actions {
+        text-align: center;
+    }
+}

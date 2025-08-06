@@ -1,0 +1,16 @@
+{% extends 'bugs/base.html'%}
+{% load static %}
+{% block cssblock%}
+    <link rel="stylesheet" href="{% static "css/registration.css" %}">
+{% endblock%}
+{% block content %}
+    <h2>Login</h2>
+    {% if form.errors %}
+        <p style="color:red;">Username or password is incorrect.</p>
+    {% endif %}
+    <form method='post'>
+        {% csrf_token %}
+        {{form.as_p}}
+        <button type="submit">Login</button>
+    </form>
+{% endblock %}

@@ -1,0 +1,134 @@
+{% extends 'bugs/base.html' %}
+{% load static %}
+
+{% block cssblock %}
+<link rel="stylesheet" href="{% static 'css/bug_detail.css' %}">
+<link rel="stylesheet" href="{% static 'css/sprint_detail.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="bug-detail-card">
+    <h2>Sprint Details</h2>
+
+    <div class="detail-row"><strong>Name:</strong> {{ sprint.name }}</div>
+    <div class="detail-row"><strong>Start Date:</strong> {{ sprint.start_date }}</div>
+    <div class="detail-row"><strong>End Date:</strong> {{ sprint.end_date }}</div>
+    <div class="detail-row"><strong>Lead Developer:</strong> {{ sprint.lead_developer }}</div>
+    <div class="detail-row"><strong>Developers:</strong> 
+        {% if sprint.developers.all %}
+            {{ sprint.developers.all|join:", " }}
+        {% else %}
+            <span class="empty">No developers assigned.</span>
+        {% endif %}
+    </div>
+
+    <div class="actions">
+        {% if perms.sprints.change_sprint %}
+            <a href="{% url 'sprint_update' sprint.pk %}" class="btn primary">Edit</a>
+        {% endif %}
+        <a href="{% url 'sprint_list' %}" class="btn secondary">Back to List</a>
+    </div>
+</div>
+
+<hr>
+
+<!-- Bugs in this sprint -->
+<h3>Bugs in this Sprint</h3>
+<table class="bug-table">
+    <thead>
+        <tr>
+            <th>Bug ID</th>
+            <th>Info</th>
+            <th>Status</th>
+            <th>Platform</th>
+            <th>Fixed By</th>
+            <th>Duration</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for bug in bugs %}
+        <tr>
+            <td>{{ bug.bug_id }}</td>
+            <td>{{ bug.info }}</td>
+            <td>{{ bug.get_status_display }}</td>
+            <td>{{ bug.get_platform_display }}</td>
+            <td>{{ bug.fixed_by }}</td>
+            <td>
+                {% if bug.duration %}
+                    {{ bug.duration }}
+                {% else %}
+                    N/A
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6">No bugs found for this sprint.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<hr>
+
+<!-- Platform-wise average duration -->
+<h3>Platform-wise Average Bug Duration</h3>
+<table class="report-table">
+    <thead>
+        <tr>
+            <th>Platform</th>
+            <th>Average Duration</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in platform_avg.itertuples %}
+        <tr>
+            <td>{{ row.platform }}</td>
+            <td>{{ row.duration }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="2">No data available.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<!-- Developer-wise average duration -->
+<h3>Developer-wise Average Bug Duration</h3>
+<table class="report-table">
+    <thead>
+        <tr>
+            <th>Developer</th>
+            <th>Average Duration</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in developer_avg.itertuples %}
+        <tr>
+            <td>{{ row.developer }}</td>
+            <td>{{ row.duration }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="2">No data available.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<!--  Total hours spent per developer -->
+<h3>Total Time Spent by Developer</h3>
+<table class="report-table">
+    <thead>
+        <tr>
+            <th>Developer</th>
+            <th>Total Time Spent</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in developer_total.itertuples %}
+        <tr>
+            <td>{{ row.developer }}</td>
+            <td>{{ row.duration }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="2">No data available.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

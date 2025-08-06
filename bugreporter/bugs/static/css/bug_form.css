@@ -1,0 +1,93 @@
+/* Heading */
+h2 {
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+/* Form styles */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+/* Style the paragraphs containing form fields */
+form p {
+    margin-bottom: 0;
+}
+
+/* Label styling */
+form label {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-weight: 500;
+    color: #34495e;
+}
+
+/* Inputs, textarea, selects */
+input[type="text"],
+input[type="email"],
+input[type="file"],
+input[type="password"],
+textarea,
+select {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border: 1.5px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: border-color 0.2s ease;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="file"]:focus,
+input[type="password"]:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 5px #3498db;
+}
+
+/* Submit button */
+.btn{
+    align-self: flex-start;
+    padding: 0.5rem 1.2rem;
+    border: none;
+    border-radius: 5px;
+    background-color: #3498db;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn:hover {
+    background-color: #1d6fa5;
+}
+
+/* Back link */
+a {
+    display: inline-block;
+    margin-top: 1.5rem;
+    color: #3498db;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: #1d6fa5;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+    .container {
+        margin: 2rem 1rem;
+        width: auto;
+    }
+}

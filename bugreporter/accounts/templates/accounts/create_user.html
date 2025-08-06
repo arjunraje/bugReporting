@@ -1,0 +1,18 @@
+{% extends 'bugs/base.html' %}
+{% load static %}
+
+{% block cssblock %}
+<link rel="stylesheet" href="{% static 'css/bug_form.css' %}">
+{% endblock %}
+
+{% block content %}
+<h2>Create New User</h2>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn">Create User</button>
+</form>
+
+<a href="{% url 'profile-detail' %}">Back</a>
+{% endblock %}

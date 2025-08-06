@@ -1,0 +1,15 @@
+{% extends 'bugs/base.html' %}
+{% load static %}
+
+{% block cssblock%}
+    <link rel="stylesheet" href="{% static 'css/bug_form.css' %}">
+{% endblock %}
+{% block content %}
+<h2>{% if object%} Edit{% else%}Create {%endif%}Sprint</h2>
+<form method='post'>
+    {% csrf_token%}
+    {{form.as_p}}
+    <button type='submit' class="btn btn-primary">Save</button>
+</form>
+<a href="{% url 'sprint_list' %}">Back</a>
+{% endblock%}
